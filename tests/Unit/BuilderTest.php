@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Spiral\CodeStyle\Tests\Unit;
 
 use PhpCsFixer\Config;
+use PhpCsFixer\Runner\Parallel\ParallelConfigFactory;
 use Spiral\CodeStyle\Builder;
+use Spiral\CodeStyle\Rules\DefaultRules;
 use Testo\Assert;
 use Testo\Assert\ExpectException;
 use Testo\Expect;
@@ -48,6 +50,30 @@ final class BuilderTest
         $config = Builder::create()->include(__DIR__)->build();
 
         Assert::true($config->getRiskyAllowed());
+    }
+
+    public function testRulesIncludeRiskyRulesByDefault(): void
+    {
+        $config = Builder::create()->include(__DIR__)->build();
+
+        Assert::same($config->getRules(), (new DefaultRules())->getRules(true));
+    }
+
+    public function testRulesWithoutRiskyRules(): void
+    {
+        $config = Builder::create()->include(__DIR__)->allowRisky(false)->build();
+
+        Assert::same($config->getRules(), (new DefaultRules())->getRules(false));
+    }
+
+    public function testParallelConfigMatchesTheMachine(): void
+    {
+        $detected = ParallelConfigFactory::detect();
+
+        $parallel = Builder::create()->include(__DIR__)->build()->getParallelConfig();
+
+        Assert::same($parallel->getMaxProcesses(), $detected->getMaxProcesses());
+        Assert::same($parallel->getFilesPerProcess(), $detected->getFilesPerProcess());
     }
 
     #[ExpectException(\InvalidArgumentException::class)]
