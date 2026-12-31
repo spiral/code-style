@@ -1,15 +1,17 @@
 {
     "name": "spiral/code-style",
-    "description": "Code style and static analysis tools rulesets collection",
     "type": "library",
-    "license": "MIT",
-    "homepage": "https://github.com/spiral/code-style",
-    "funding": [
-        {
-            "type": "github",
-            "url": "https://github.com/sponsors/spiral"
-        }
+    "description": "Code style and static analysis tools rulesets collection",
+    "keywords": [
+        "spiral",
+        "code-style",
+        "php-cs-fixer",
+        "coding-standards",
+        "per-cs",
+        "ruleset"
     ],
+    "homepage": "https://spiral.dev",
+    "license": "MIT",
     "authors": [
         {
             "name": "Aleksandr Novikov",
@@ -18,6 +20,17 @@
         {
             "name": "Aleksei Gagarin",
             "email": "alexey.gagarin@spiralscout.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/spiral/code-style/issues",
+        "source": "https://github.com/spiral/code-style",
+        "chat": "https://discord.gg/spiralphp"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/spiral"
         }
     ],
     "require": {
