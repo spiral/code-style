@@ -1,15 +1,17 @@
 {
     "name": "spiral/code-style",
-    "description": "Code style and static analysis tools rulesets collection",
     "type": "library",
-    "license": "MIT",
-    "homepage": "https://github.com/spiral/code-style",
-    "funding": [
-        {
-            "type": "github",
-            "url": "https://github.com/sponsors/spiral"
-        }
+    "description": "Code style and static analysis tools rulesets collection",
+    "keywords": [
+        "spiral",
+        "code-style",
+        "php-cs-fixer",
+        "coding-standards",
+        "per-cs",
+        "ruleset"
     ],
+    "homepage": "https://spiral.dev",
+    "license": "MIT",
     "authors": [
         {
             "name": "Aleksandr Novikov",
@@ -20,13 +22,23 @@
             "email": "alexey.gagarin@spiralscout.com"
         }
     ],
+    "support": {
+        "issues": "https://github.com/spiral/code-style/issues",
+        "source": "https://github.com/spiral/code-style",
+        "chat": "https://discord.gg/spiralphp"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/spiral"
+        }
+    ],
     "require": {
         "php": ">=8.2",
-        "php-cs-fixer/shim": "^3.64"
+        "php-cs-fixer/shim": "^3.88"
     },
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.8",
-        "vimeo/psalm": "^6 || ^7",
         "spiral/dumper": "^3.3",
         "testo/bridge-infection": "^0.1.9",
         "testo/testo": "^0.10.55"
@@ -56,9 +68,9 @@
             "@putenv XDEBUG_MODE=coverage",
             "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=80 --min-covered-msi=80 --git-diff-lines --ignore-msi-with-no-mutations"
         ],
-        "psalm": "psalm",
-        "psalm:baseline": "psalm --set-baseline=psalm-baseline.xml",
-        "psalm:ci": "psalm --output-format=github --shepherd --show-info=false --stats --threads=4",
+        "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
+        "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
+        "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
         "test": "testo",
         "test:unit": "testo --suite=Unit",
         "test:acceptance": "testo --suite=Acceptance"
