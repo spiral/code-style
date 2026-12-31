@@ -1,4 +1,7 @@
-/vendor/
+/.*/
+!/.github/
 /runtime/
-.idea
-composer.lock
+/vendor/
+/.env
+*.log
+/composer.lock
