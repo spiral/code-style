@@ -39,7 +39,9 @@
     },
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.8",
-        "spiral/dumper": "^3.3",
+        "llm/skills": "^1.23",
+        "roxblnfk/unpoly": "^1.8",
+        "spiral/dumper": "^3.4",
         "testo/bridge-infection": "^0.1.9",
         "testo/testo": "^0.10.55"
     },
@@ -77,7 +79,8 @@
     },
     "config": {
         "allow-plugins": {
-            "bamarni/composer-bin-plugin": true
+            "bamarni/composer-bin-plugin": true,
+            "llm/skills": true
         }
     },
     "extra": {
