@@ -14,12 +14,12 @@ on:  # yamllint disable-line rule:truthy
 #
 # `cancel-in-progress` is only enabled on PR events: pushes to the default branch
 # (master) keep their full history of CI runs.
-permissions:
-  contents: read
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   security-analysis:
@@ -54,7 +54,7 @@ jobs:
         run: composer validate --ansi --strict
 
       - name: 📥 Install dependencies with composer
-        uses: ramsey/composer-install@v3
+        uses: ramsey/composer-install@v4
         with:
           dependency-versions: ${{ matrix.dependencies }}
 
