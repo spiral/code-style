@@ -26,7 +26,9 @@
     },
     "require-dev": {
         "vimeo/psalm": "^6 || ^7",
-        "spiral/dumper": "^3.3",
+        "llm/skills": "^1.23",
+        "roxblnfk/unpoly": "^1.8",
+        "spiral/dumper": "^3.4",
         "testo/testo": "^0.10.55"
     },
     "autoload": {
@@ -48,5 +50,10 @@
         "test": "testo",
         "test:unit": "testo --suite=Unit",
         "test:acceptance": "testo --suite=Acceptance"
+    },
+    "config": {
+        "allow-plugins": {
+            "llm/skills": true
+        }
     }
 }
