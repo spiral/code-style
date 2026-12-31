@@ -119,7 +119,13 @@ class Builder
                         return false;
                     }
 
-                    $dir = \dirname($dir);
+                    $parent = \dirname($dir);
+                    // The filesystem root: a symlink led outside every included directory
+                    if ($parent === $dir) {
+                        break;
+                    }
+
+                    $dir = $parent;
                 }
 
                 $lastDir->dir = $initDir;

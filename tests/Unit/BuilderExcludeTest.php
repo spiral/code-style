@@ -7,6 +7,7 @@ namespace Spiral\CodeStyle\Tests\Unit;
 use Spiral\CodeStyle\Builder;
 use Testo\Assert;
 use Testo\Codecov\Covers;
+use Testo\Core\Exception\SkipTest;
 use Testo\Lifecycle\AfterTest;
 use Testo\Lifecycle\BeforeTest;
 use Testo\Test;
@@ -91,6 +92,33 @@ final class BuilderExcludeTest
             ->exclude($this->dir . '/a.php');
 
         Assert::same($this->foundFiles($builder), ['b.php', 'excluded/c.php', 'kept/e.php', 'kept/f.php']);
+    }
+
+    public function testExclusionKeepsSymlinkToFileOutsideIncludedDirectories(): void
+    {
+        $outside = $this->dir . '-outside';
+        \mkdir($outside);
+        \file_put_contents($outside . '/shared.php', "<?php\n");
+        try {
+            @\symlink($outside . '/shared.php', $this->dir . '/kept/shared.php')
+                or throw new SkipTest('Creating symlinks is not permitted here');
+
+            $builder = Builder::create()
+                ->include($this->dir)
+                ->exclude($this->dir . '/excluded');
+
+            $found = [];
+            foreach ($builder->build()->getFinder() as $file) {
+                $found[] = $file->getFilename();
+            }
+
+            \sort($found);
+            Assert::same($found, ['a.php', 'b.php', 'e.php', 'f.php', 'shared.php']);
+        } finally {
+            \is_link($this->dir . '/kept/shared.php') and \unlink($this->dir . '/kept/shared.php');
+            \unlink($outside . '/shared.php');
+            \rmdir($outside);
+        }
     }
 
     public function testIncludedFileIsAddedNextToDirectories(): void
