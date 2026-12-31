@@ -22,7 +22,7 @@
     ],
     "require": {
         "php": ">=8.2",
-        "php-cs-fixer/shim": "^3.64"
+        "php-cs-fixer/shim": "^3.88"
     },
     "require-dev": {
         "vimeo/psalm": "^6 || ^7",
