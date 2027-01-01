@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.4.1](https://github.com/spiral/code-style/compare/v2.4.0...v2.4.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* require php-cs-fixer/shim 3.88 for the renamed rule sets ([#37](https://github.com/spiral/code-style/issues/37)) ([224b29b](https://github.com/spiral/code-style/commit/224b29b0d346efa77e8921c4c3812166a70b47e8))
+* stop the exclusion filter from hanging on symlinks that lead outside ([#34](https://github.com/spiral/code-style/issues/34)) ([fd26873](https://github.com/spiral/code-style/commit/fd2687317079e0ee5d2cc452c96477deeecceea1))
+
+
+### Documentation
+
+* refresh README layout and badges ([#35](https://github.com/spiral/code-style/issues/35)) ([ecaa2f9](https://github.com/spiral/code-style/commit/ecaa2f9fd2cfb1237f4ac4a9205f01a2c026805a))
+
 ## [2.4.0](https://github.com/spiral/code-style/compare/v2.3.1...v2.4.0) (2026-10-09)
 
 
